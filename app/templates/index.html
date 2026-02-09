@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" >
+</head>
+<body>
+    <div class="container">
+
+    <h1>Password Generator</h1>
+
+    <form method="POST">
+        <label>Password Length</label>
+        <input type="number" name="length" min="4" max="32" required>
+
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if password %}
+        <div>
+            <h3>Your Password</h3>
+            <p>{{ password }}</p>
+        </div>
+    {% endif %}
+    </div>
+</body>
+</html>
